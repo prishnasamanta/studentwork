@@ -1,0 +1,114 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) - Academic/University Variant",
+  "design_philosophy": "A refined, professional campus administration tool. The design emphasizes clarity, data density, and academic authority without relying on trendy AI gradients or overused SaaS aesthetics (no Inter/Roboto, no purple/teal). Deep 'Oxford Blue' serves as the primary anchor, contrasted against 'Bone White' backgrounds for maximum legibility and a grounded, institutional feel.",
+  "colors": {
+    "css_variables": {
+      "--background": "60 11% 97%",
+      "--foreground": "222 47% 11%",
+      "--card": "0 0% 100%",
+      "--card-foreground": "222 47% 11%",
+      "--popover": "0 0% 100%",
+      "--popover-foreground": "222 47% 11%",
+      "--primary": "212 100% 14%",
+      "--primary-foreground": "0 0% 100%",
+      "--secondary": "210 40% 96.1%",
+      "--secondary-foreground": "222 47% 11%",
+      "--muted": "210 40% 96.1%",
+      "--muted-foreground": "215 16% 47%",
+      "--accent": "342 73% 31%",
+      "--accent-foreground": "0 0% 100%",
+      "--destructive": "0 74% 42%",
+      "--destructive-foreground": "0 0% 100%",
+      "--border": "214.3 31.8% 91.4%",
+      "--input": "214.3 31.8% 91.4%",
+      "--ring": "212 100% 14%",
+      "--radius": "0.375rem"
+    },
+    "notes": "Primary color is Oxford Blue (Trust, Authority). Accent is Crimson (Action, Focus). No pure whites for the app background, use the slight Bone tint (60 11% 97%) to reduce eye strain for admin workers."
+  },
+  "typography": {
+    "primary_heading_font": "Cabinet Grotesk",
+    "primary_body_font": "IBM Plex Sans",
+    "setup_instructions": "Import 'Cabinet Grotesk' via Fontshare or use standard Google Fonts fallback if unavailable. Import 'IBM Plex Sans' from Google Fonts.",
+    "hierarchy": {
+      "h1": "text-3xl md:text-4xl font-bold tracking-tight text-primary",
+      "h2": "text-2xl md:text-3xl font-semibold tracking-tight",
+      "h3": "text-xl font-medium",
+      "body": "text-base leading-relaxed text-foreground",
+      "small": "text-sm text-muted-foreground",
+      "label": "text-xs font-semibold tracking-[0.1em] uppercase text-muted-foreground"
+    }
+  },
+  "spacing_and_layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_spacing": "py-8 md:py-12",
+    "gap_system": "Use gap-6 for macro layout (between cards/sections) and gap-4 for micro layout (inside forms/cards).",
+    "grid_modes": {
+      "dashboard_stats": "grid grid-cols-1 md:grid-cols-3 gap-6",
+      "forms": "grid grid-cols-1 md:grid-cols-2 gap-6"
+    }
+  },
+  "components": {
+    "navigation": {
+      "style": "Persistent top nav bar. bg-primary text-primary-foreground. Use crystal clear active states (bg-white/10 rounded-md).",
+      "rules": "Must include Brand Logo/Text (left), Links (center), Profile/Settings (right)."
+    },
+    "tables": {
+      "style": "Clean, dense. border-collapse. text-sm.",
+      "headers": "bg-secondary/50 font-semibold text-muted-foreground uppercase tracking-wider text-xs",
+      "rows": "hover:bg-muted/50 transition-colors border-b border-border/60",
+      "rules": "Must include sort toggles (Icons: CaretSort). Real-time search input must sit above the table. Inline edit must convert row cells into small Input components."
+    },
+    "cards": {
+      "style": "bg-card border border-border rounded-md shadow-sm",
+      "rules": "Use for Home Overview Stats. Do not overuse shadows. Emphasize flat, crisp borders."
+    },
+    "forms_and_dialogs": {
+      "validation": "Client-side required. Show inline text-destructive text-sm below inputs.",
+      "dialogs": "Confirm delete must use Shadcn AlertDialog. Add Student can be a Dialog or a dedicated route."
+    },
+    "badges": {
+      "style": "rounded-full px-2.5 py-0.5 text-xs font-semibold",
+      "variants": {
+        "success": "bg-green-100 text-green-800",
+        "warning": "bg-yellow-100 text-yellow-800",
+        "neutral": "bg-slate-100 text-slate-800"
+      }
+    }
+  },
+  "media": {
+    "backgrounds": [
+      {
+        "url": "https://images.unsplash.com/photo-1547459671-6d95eed7af1b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwxfHxhY2FkZW1pYyUyMGxpYnJhcnklMjBpbnRlcmlvcnxlbnwwfHx8fDE3Nzc2MTg2NTl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Academic library interior - use for 404 page background or login page",
+        "category": "background"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1760131556605-7f2e63d00385?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHx1bml2ZXJzaXR5JTIwY2FtcHVzJTIwbW9kZXJuJTIwYnVpbGRpbmd8ZW58MHx8fHwxNzc3NjE4NjYwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern campus building - use for accent imagery in home dashboard",
+        "category": "background"
+      }
+    ]
+  },
+  "testing": {
+    "rules": "All interactive elements MUST have data-testid attributes.",
+    "examples": [
+      "data-testid='nav-students-link'",
+      "data-testid='student-search-input'",
+      "data-testid='add-student-button'",
+      "data-testid='table-sort-name'",
+      "data-testid='delete-student-btn-123'"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Use react-router-dom for Multi-Page Routing (/ , /students, /courses, /students/:id, * for 404).",
+    "Build a custom hook `useFetch` to simulate API calls or interact with a mock backend. It must handle loading and error states.",
+    "Implement the Student Dashboard with client-side sorting and filtering on the fetched data.",
+    "For the Add/Edit form, ensure controlled inputs and strict client-side validation (non-empty name, valid email regex, grade 0-100).",
+    "Ensure the layout has a persistent `<Navbar />` with active state routing (e.g., NavLink).",
+    "Do NOT use 'Inter' or 'Roboto'. Set up IBM Plex Sans for body and Cabinet Grotesk for Headings in index.html or CSS imports.",
+    "Install lucide-react for icons.",
+    "Apply Shadcn UI components extensively (Table, Button, Input, Dialog, Form, Badge)."
+  ]
+}
